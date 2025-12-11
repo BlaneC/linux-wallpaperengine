@@ -446,9 +446,7 @@ EmitterFunc CParticle::createSphereEmitter (const ParticleEmitter& emitter) {
     }
 
     // Capture scale for debug logging only
-    glm::vec3 scale = m_particle.scale->value->getVec3();
-
-    return [this, emitter, transformedEmitterOrigin, scale, controlPointIndex, rate, lifetime, emissionTimer = 0.0f, remaining = emitter.instantaneous](std::vector<ParticleInstance>& particles, uint32_t& count, float dt) mutable {
+    return [this, emitter, transformedEmitterOrigin, controlPointIndex, rate, lifetime, emissionTimer = 0.0f, remaining = emitter.instantaneous](std::vector<ParticleInstance>& particles, uint32_t& count, float dt) mutable {
         if (count >= particles.size ())
             return;
 
@@ -1012,7 +1010,7 @@ OperatorFunc CParticle::createTurbulenceOperator (const TurbulenceOperator& op) 
         fixedSpeed = speedMinValue->getFloat();
     }
 
-    return [this, scaleValue, timeScaleValue, phase, fixedSpeed, &rng = m_rng](
+    return [scaleValue, timeScaleValue, phase, fixedSpeed, &rng = m_rng](
         std::vector<ParticleInstance>& particles,
         uint32_t count,
         const std::vector<ControlPointData>&,
@@ -1074,7 +1072,7 @@ OperatorFunc CParticle::createVortexOperator (const VortexOperator& op) {
     // Check if audio processing is enabled
     int audioMode = static_cast<int>(audioModeValue->getFloat());
 
-    return [this, controlPoint, axisValue, offsetValue, distanceInnerValue, distanceOuterValue, speedInnerValue, speedOuterValue, audioMode](
+    return [controlPoint, axisValue, offsetValue, distanceInnerValue, distanceOuterValue, speedInnerValue, speedOuterValue, audioMode](
         std::vector<ParticleInstance>& particles,
         uint32_t count,
         const std::vector<ControlPointData>& controlPoints,
@@ -1161,7 +1159,7 @@ OperatorFunc CParticle::createControlPointAttractOperator (const ControlPointAtt
     DynamicValue* scaleValue = op.scale->value.get ();
     DynamicValue* thresholdValue = op.threshold->value.get ();
 
-    return [this, controlPoint, originValue, scaleValue, thresholdValue]
+    return [controlPoint, originValue, scaleValue, thresholdValue]
            (std::vector<ParticleInstance>& particles, uint32_t count,
             const std::vector<ControlPointData>& controlPoints, float currentTime, float dt) {
 

@@ -400,7 +400,7 @@ void ShaderUnit::parseParameterConfiguration (
         // if needed
         const auto textureName = data.find ("default");
         // TODO: CREATE TEXTURE WITH THE GIVEN COLOR
-        const auto paintDefaultColor = data.find ("paintdefaultcolor");
+        // const auto paintDefaultColor = data.find ("paintdefaultcolor");
         // extract the texture number from the name
         const char value = name.at (std::string ("g_Texture").length ());
         const auto requireany = data.find ("requireany");

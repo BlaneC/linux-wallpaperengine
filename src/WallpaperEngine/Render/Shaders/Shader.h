@@ -96,7 +96,6 @@ class Shader {
     /**
      * The overriden combos
      */
-    const ComboMap& m_overrideCombos;
     /**
      * The list of textures the pass knows about
      */
@@ -104,6 +103,5 @@ class Shader {
     /**
      * The list of the override textures
      */
-    const TextureMap& m_overrideTextures;
 };
 } // namespace WallpaperEngine::Render::Shaders
